@@ -6,7 +6,6 @@ Z_tetromino::Z_tetromino(){
     pos[1] = coords(0,-1);
     pos[2] = coords(0,0);
     pos[3] = coords(1,0);
-    drop_speed = 0;
     rotation = nil;
 }
 

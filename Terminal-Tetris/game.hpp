@@ -33,6 +33,5 @@ public:
     Game();
     void handleAction(GameAction action);
     void updateGravity(double deltaTime);
-    bool isGameOver() const;
     void run();
 };

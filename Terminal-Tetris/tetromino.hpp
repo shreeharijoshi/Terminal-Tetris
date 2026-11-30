@@ -17,14 +17,6 @@ typedef struct coords{
         if ((x == c.x) && (y == c.y)) return true;
         return false;
     }
-    coords operator +(coords c){
-        coords newc = coords(x+c.x, y+c.y);
-        return newc;
-    }
-    coords operator ++(){
-        coords newc = coords(x, y+1);
-        return newc;
-    }
 } coords;
 
 enum Rotation{
@@ -37,7 +29,6 @@ enum Rotation{
 class Tetromino{
     protected:
     coords pos[4]; 
-    int drop_speed;
     Rotation rotation;
     bool tryRotate(gameBoard& board, const coords candidatePos[4], Rotation candidateRotation);
 

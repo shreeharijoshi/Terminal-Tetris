@@ -138,13 +138,8 @@ void Game::updateGravity(double deltaTime){
     }
 }
 
-bool Game::isGameOver() const{
-    return gameOver;
-}
-
 void Game::run(){
     InputHandler input;
-    input.initialize();
     renderer.renderControls();
 
     std::chrono::steady_clock::time_point previous =
@@ -178,6 +173,4 @@ void Game::run(){
             renderer.render(board, *activePiece, *nextPiece, score);
         }
     }
-
-    input.shutdown();
 }

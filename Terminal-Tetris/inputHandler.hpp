@@ -39,15 +39,6 @@ enum class GameAction {
 // ---------------------------------------------------------------------------
 class InputHandler {
 public:
-    // Call once before the game loop starts.
-    // On Windows with _kbhit/_getch no special setup is needed,
-    // but initialize() is provided for API completeness and future use.
-    void initialize();
-
-    // Call once after the game loop ends.
-    // Mirrors initialize(); safe to call even if nothing was set up.
-    void shutdown();
-
     // Non-blocking poll: returns the GameAction for the key currently
     // pressed, or GameAction::None if no key is waiting.
     // Must be called every game tick.

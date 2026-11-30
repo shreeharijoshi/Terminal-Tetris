@@ -31,22 +31,6 @@ static const int ARROW_RIGHT = 77;
 static const int KEY_ESC   = 27;
 static const int KEY_SPACE = 32;
 
-// ---------------------------------------------------------------------------
-// initialize
-// No special terminal setup is required when using _kbhit/_getch on Windows.
-// Provided for API completeness and potential future use.
-// ---------------------------------------------------------------------------
-void InputHandler::initialize() {
-    // Nothing to do on Windows with _kbhit/_getch.
-}
-
-// ---------------------------------------------------------------------------
-// shutdown
-// Mirrors initialize(); nothing to tear down on Windows.
-// ---------------------------------------------------------------------------
-void InputHandler::shutdown() {
-    // Nothing to do on Windows with _kbhit/_getch.
-}
 
 // ---------------------------------------------------------------------------
 // pollAction
