@@ -33,9 +33,6 @@ class Tetromino{
     bool tryRotate(gameBoard& board, const coords candidatePos[4], Rotation candidateRotation);
 
     public:
-    coords * getCoords(){
-        return pos;
-    }
     const coords * getCoords() const;
     virtual void rotate(gameBoard& board) = 0;
     virtual ~Tetromino();
