@@ -1,5 +1,6 @@
 #include "game.hpp"
 #include <cmath>
+#include <algorithm>
 #include <chrono>
 
 Game::Game()
@@ -38,6 +39,8 @@ void Game::finishCurrentPiece(){
     board.hardDrop(activePiece.get());
     int cleared = board.clearFullRows();
     score.addLines(cleared);
+    gravityInterval = (std::max)(0.001, std::pow(1.0 / 1.5, score.getLevel() - 1));
+    renderer.showClearMessage(cleared);
     promoteNextPiece();
 }
 
@@ -59,6 +62,7 @@ void Game::restart(){
     // Reset gravity
     gravityAccumulator = 0.0;
     gravityInterval = 1.0;
+    renderer.showClearMessage(0);
 
     // Create new pieces
     initializePieces();
@@ -145,8 +149,6 @@ void Game::run(){
     std::chrono::steady_clock::time_point previous =
         std::chrono::steady_clock::now();
 
-    bool gameOverDisplayed = false;
-
     while (!quitRequested) {
         GameAction action = input.pollAction();
         handleAction(action);
@@ -160,16 +162,9 @@ void Game::run(){
         updateGravity(elapsed.count());
 
         if (gameOver) {
-            if (!gameOverDisplayed) {
-                renderer.renderGameOver(score);
-                gameOverDisplayed = true;
-            }
+            renderer.renderGameOver(score);
         }
         else {
-            // A restart has happened, so allow the game-over
-            // screen to be displayed again in the future.
-            gameOverDisplayed = false;
-
             renderer.render(board, *activePiece, *nextPiece, score);
         }
     }
