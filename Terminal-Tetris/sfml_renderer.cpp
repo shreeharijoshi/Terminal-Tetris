@@ -13,6 +13,33 @@ SFMLRenderer::SFMLRenderer() {
     }
 }
 
+void SFMLRenderer::showClearMessage(int cleared) {
+    switch (cleared) {
+        case 2: clearMessage = "Great!"; break;
+        case 3: clearMessage = "Fantastic!"; break;
+        case 4: clearMessage = "Tetris Champion!"; break;
+        case 0: clearMessage.clear(); return;
+        default: return;
+    }
+    clearMessageClock.restart();
+}
+
+void SFMLRenderer::drawClearMessage() {
+    if (clearMessage.empty() || clearMessageClock.getElapsedTime().asSeconds() >= 2.f) {
+        return;
+    }
+    sf::Text text(clearMessage, font, 24);
+    text.setFillColor(sf::Color::Yellow);
+    sf::FloatRect bounds = text.getLocalBounds();
+    text.setPosition((window.getSize().x - bounds.width) / 2.f - bounds.left, 2.f);
+    // Keep the message legible over the board and falling pieces.
+    sf::RectangleShape background(sf::Vector2f(bounds.width + 16.f, 32.f));
+    background.setFillColor(sf::Color::Black);
+    background.setPosition(text.getPosition().x - 8.f, 0.f);
+    window.draw(background);
+    window.draw(text);
+}
+
 void SFMLRenderer::drawBoard(const gameBoard& board) {
     // Draw locked cells
     for (const coords& cell : board.used_spaces) {
@@ -91,6 +118,7 @@ void SFMLRenderer::render(const gameBoard& board,
     scoreText.setPosition(previewOffsetX, previewOffsetY + 200);
     window.draw(scoreText);
 
+    drawClearMessage();
     window.display();
 }
 
@@ -115,6 +143,7 @@ void SFMLRenderer::renderGameOver(const Score& score) {
     stats.setPosition(100, 200);
     window.draw(stats);
 
+    drawClearMessage();
     window.display();
 }
 
